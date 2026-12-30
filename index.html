@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171319" />
+    <meta
+      name="description"
+      content="A rose, gathered petal by petal. An intimate digital love letter."
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>For You, in Bloom</title>
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <canvas id="rose-canvas"></canvas>
+      <svg class="rose-fallback" viewBox="0 0 500 700" role="presentation">
+        <defs>
+          <linearGradient id="rose-petal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f0a2ad" />
+            <stop offset="0.52" stop-color="#d15b77" />
+            <stop offset="1" stop-color="#792c46" />
+          </linearGradient>
+          <linearGradient id="rose-leaf" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#718455" />
+            <stop offset="1" stop-color="#263b2d" />
+          </linearGradient>
+          <radialGradient id="rose-heart">
+            <stop stop-color="#f6b1b2" />
+            <stop offset="1" stop-color="#7e2944" />
+          </radialGradient>
+          <path
+            id="rose-petal-shape"
+            d="M250 285 C216 256 157 205 169 139 C180 78 236 52 274 91 C321 140 298 221 250 285Z"
+          />
+        </defs>
+        <path
+          d="M250 266 C236 365 275 492 249 680"
+          fill="none"
+          stroke="#344a36"
+          stroke-linecap="round"
+          stroke-width="12"
+        />
+        <path d="M252 483 C208 431 144 427 101 448 C132 501 193 521 252 483Z" fill="url(#rose-leaf)" />
+        <path d="M253 483 C199 460 147 454 111 449" fill="none" stroke="#9aa06a" stroke-opacity=".5" stroke-width="3" />
+        <path d="M254 550 C295 486 355 470 405 489 C380 545 319 572 254 550Z" fill="url(#rose-leaf)" />
+        <path d="M255 549 C311 519 363 500 396 492" fill="none" stroke="#9aa06a" stroke-opacity=".5" stroke-width="3" />
+        <path d="M250 622 C215 587 176 587 146 602 C172 643 216 652 250 622Z" fill="url(#rose-leaf)" />
+        <g fill="url(#rose-petal)" stroke="#f3a0aa" stroke-opacity=".26" stroke-width="2">
+          <use href="#rose-petal-shape" transform="rotate(0 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(45 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(90 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(135 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(180 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(225 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(270 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(315 250 245)" />
+        </g>
+        <g transform="translate(70 68) scale(.72)" fill="url(#rose-petal)" stroke="#f3a0aa" stroke-opacity=".3" stroke-width="2">
+          <use href="#rose-petal-shape" transform="rotate(22 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(94 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(166 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(238 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(310 250 245)" />
+        </g>
+        <g transform="translate(132 128) scale(.46)" fill="url(#rose-petal)" stroke="#f3a0aa" stroke-opacity=".34" stroke-width="3">
+          <use href="#rose-petal-shape" transform="rotate(0 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(90 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(180 250 245)" />
+          <use href="#rose-petal-shape" transform="rotate(270 250 245)" />
+        </g>
+        <circle cx="250" cy="245" r="31" fill="url(#rose-heart)" />
+      </svg>
+      <div class="scene-vignette"></div>
+    </div>
+
+    <button class="music-toggle" type="button" aria-label="Putar musik" aria-pressed="false">
+      <span class="music-toggle-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20" focusable="false">
+          <path class="music-icon-play" d="M6 4.5v11l9-5.5z" />
+          <path class="music-icon-pause" d="M6 4h3v12H6zm5 0h3v12h-3z" />
+        </svg>
+      </span>
+      <span class="music-toggle-label">Play music</span>
+    </button>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span></span> A small thing, for you</p>
+          <h1 id="hero-title">A garden<br />kept <em>for you.</em></h1>
+          <p class="hero-subtitle">Some feelings are best said slowly.</p>
+        </div>
+        <div class="hero-foot">
+          <span class="scroll-mark" aria-hidden="true"></span>
+          <span>Scroll to unfold</span>
+          <span class="hero-edition">I hope this flower brings you joy</span>
+        </div>
+      </section>
+
+      <section class="letter" aria-labelledby="letter-title">
+        <div class="letter-copy">
+          <p class="eyebrow letter-eyebrow"> &nbsp; / &nbsp; Dari hati</p>
+          <h2 id="letter-title">Maaf ya,<br />Untuk<em> kamu.</em></h2>
+          <p class="letter-body">
+            Maaf ya, aku sering bikin kamu bad mood. Kadang sikap atau
+            kata-kataku bikin kamu kesal. Mungkin ada hal-hal kecil yang
+            kulakukan tanpa sadar, tapi ternyata mengganggu perasaanmu.
+          </p>
+          <p class="letter-body">
+            Semoga dengan bunga ini, kamu enggak badmood lagi. 
+          </p>
+        </div>
+        <p class="letter-caption">Dengan tulus, untuk kamu.</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
